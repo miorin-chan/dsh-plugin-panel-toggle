@@ -1,6 +1,6 @@
 {
   "name": "@miorin/dsh-plugin-panel-toggle",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "description": "Adds a Mod+Shift+, shortcut that switches to the Plugins panel and back to the page you left.",
   "type": "module",
