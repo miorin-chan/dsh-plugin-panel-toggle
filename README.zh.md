@@ -13,8 +13,7 @@
 
 从「自动化任务」页面按下快捷键后打开的「插件」面板。
 
-![按下插件面板快捷键后打开的插件面板](docs/assets/screenshots/main-light.png)
-
-[深色模式主图](docs/assets/screenshots/main-dark.png)
+<picture> <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/main-dark.png"> <img
+width="800" alt="按下插件面板快捷键后打开的插件面板" src="docs/assets/screenshots/main-light.png"> </picture>
 
 [项目文档](docs/README.md)

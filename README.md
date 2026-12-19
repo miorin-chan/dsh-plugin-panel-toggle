@@ -16,8 +16,7 @@ and select it in **Plugins → Add plugin** (or via `install_bundle`).
 
 The **Plugins** panel opened by the shortcut from the Automation page (Chinese UI).
 
-![Plugins panel opened with the Plugins panel shortcut](docs/assets/screenshots/main-light.png)
-
-[Main view in dark mode](docs/assets/screenshots/main-dark.png)
+<picture> <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/main-dark.png"> <img width="800"
+alt="Plugins panel opened with the Plugins panel shortcut" src="docs/assets/screenshots/main-light.png"> </picture>
 
 [Project documentation](docs/README.md)
