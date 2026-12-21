@@ -7,8 +7,7 @@ and press again to return to the page you left.
 Rebind or clear it anytime in **Settings → Shortcuts** (`Mod` is Command on macOS and Control on Windows/Linux;
 open dialogs keep the key).
 
-Requires DeepSeek Harness `0.2.2-rc.3` or newer
-with the built-in **Plugins** panel (browser tabs may reserve the key first).
+Requires the built-in **Plugins** panel (browser tabs may reserve the key first).
 Enable **Plugins panel shortcut** in **Plugin Modular Improvement Plan**, or run `pnpm install` in this directory
 and select it in **Plugins → Add plugin** (or via `install_bundle`).
 
