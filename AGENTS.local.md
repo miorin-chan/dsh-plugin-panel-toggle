@@ -68,7 +68,7 @@ Node.js 22.18 或更新版本直接运行 `.test.mts`。
 
 主版本升级由用户决定，常规迭代沿用当前主版本。
 
-- 新检出后在项目根运行 `npm ci`，安装锁定的开发依赖并生成运行文件。
+- 新检出后在项目根运行 `pnpm install --frozen-lockfile`，安装锁定的开发依赖并生成运行文件。
   改动源码后用 `npm run build` 更新产物，用 `npm test` 重新构建并测试。
 - 在 DSH shell 运行 `npm run check`，依次核对产物、运行测试、检查类型并核对当前 DSH 的类型包版本。
   升级 DSH 后先执行 `node scripts/sync-types.mjs` 查看新的固定版本。
