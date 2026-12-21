@@ -5,6 +5,7 @@
     {
       "id": "enabled",
       "control": "switch",
+      "group": "@miorin/dsh-atlas-profile#plugin",
       "title": {
         "de": "Tastenkürzel für den Plugin-Bereich",
         "en": "Plugins panel shortcut",
