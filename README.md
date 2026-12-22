@@ -8,8 +8,7 @@ Rebind or clear it anytime in **Settings → Shortcuts** (`Mod` is Command on ma
 open dialogs keep the key).
 
 Requires the built-in **Plugins** panel (browser tabs may reserve the key first).
-Enable **Plugins panel shortcut** in **Plugin Modular Improvement Plan**, or run `pnpm install` in this directory
-and select it in **Plugins → Add plugin** (or via `install_bundle`).
+Run `pnpm install` in this directory and select it in **Plugins → Add plugin** (or via `install_bundle`).
 
 ## Screenshots
 
