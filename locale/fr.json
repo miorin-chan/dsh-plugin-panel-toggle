@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Raccourci du panneau des extensions",
-    "description": "Mod+Shift+, ouvre le panneau des extensions et l’appui suivant revient à la page précédente. Avec une boîte de dialogue ouverte, rien ne se passe. Mod correspond à Command sur macOS et à Control sous Windows et Linux ; le raccourci se modifie dans les réglages des raccourcis."
+    "title": "Raccourci du panneau des plugins",
+    "description": "Appuyez sur Mod+Shift+, pour ouvrir le panneau des plugins, puis de nouveau pour revenir à la page précédente. Modifiez les touches dans Paramètres > Raccourcis clavier."
   }
 }

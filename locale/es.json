@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Atajo del panel de complementos",
-    "description": "Mod+Shift+, abre el panel de complementos y la siguiente pulsación vuelve a la página anterior. Con un diálogo abierto no hace nada. Mod es Command en macOS y Control en Windows y Linux; se puede cambiar en los ajustes de atajos."
+    "description": "Pulse Mod+Shift+, para abrir el panel de complementos y otra vez para volver a la página anterior. Cambie las teclas en Configuración > Atajos de teclado."
   }
 }
