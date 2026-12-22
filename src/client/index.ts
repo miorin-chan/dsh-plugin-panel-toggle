@@ -30,10 +30,10 @@ const LABELS = {
   zh: { toggle: '切换插件面板' },
   ja: { toggle: 'プラグインパネルを切り替え' },
   es: { toggle: 'Alternar el panel de complementos' },
-  fr: { toggle: 'Basculer le panneau des extensions' },
+  fr: { toggle: 'Basculer le panneau des plugins' },
   de: { toggle: 'Plugin-Bereich umschalten' },
   ru: { toggle: 'Переключить панель плагинов' },
-  pt: { toggle: 'Alternar o painel de plugins' },
+  pt: { toggle: 'Alternar o painel de plug-ins' },
 }
 
 declare module '@deepseek-ai/dsh-client-ui-slots' {
