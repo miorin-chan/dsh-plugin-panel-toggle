@@ -3,13 +3,6 @@ import { clickControl, pluginsButtonFor, pluginsPanel, q, revealTarget, type Pag
 const fixture = '@miorin/dsh-plugin-panel-toggle'
 const panelHeader = q('[data-plugin-panel] [data-plugin-bar]')
 const card = q(`[data-plugin-package="${fixture}"]`)
-const installedHeadingFor = (title: string) => `(() => {
-  const panel = (${pluginsPanel});
-  const item = (${card});
-  if (!panel || !item) return null;
-  const matches = [...panel.querySelectorAll('*')].filter(el => !el.contains(item) && el.innerText?.trim() === ${JSON.stringify(title)});
-  return matches.at(-1) ?? null;
-})()`
 const workspaceComposer = q('[contenteditable="true"]')
 
 async function pressToggle(page: Page) {
@@ -28,7 +21,6 @@ const pilot: Pilot = {
     id: 'main',
     async capture(page, { locale, pick }) {
       const pluginsButton = pluginsButtonFor(locale)
-      const installedHeading = installedHeadingFor(pick('已安装插件', 'Installed plugins'))
       const taskButton = q(pick('nav[aria-label="全局面板"] button[aria-label="自动化任务"]', 'nav[aria-label="Global panels"] button[aria-label="Automation tasks"]'))
       await page.waitFor(`Boolean((${workspaceComposer})?.getClientRects().length) && !(${pluginsPanel})`)
       await clickControl(page, taskButton, 'Scheduled Tasks sidebar entry')
@@ -46,10 +38,10 @@ const pilot: Pilot = {
         const title = header?.querySelector('h1')?.innerText.trim();
         if (launcher?.getAttribute('aria-current') !== 'page' || title !== ${JSON.stringify(pick('插件', 'Plugins'))} || !card) return false;
         return { activePanel: launcher.getAttribute('aria-label'), heading: title,
-          plugin: card.querySelector('button[aria-describedby]')?.innerText.trim(), status: card.dataset.pluginStatus };
+          plugin: card.querySelector('button')?.innerText.trim(), status: card.dataset.pluginStatus };
       })()`)
       await revealTarget(page, card)
-      return { finder: card, frame: [installedHeading, card], padding: 20, witness: { previous, returned, opened } }
+      return { finder: pluginsPanel, padding: 0, witness: { previous, returned, opened } }
     },
   }],
 }
