@@ -1,19 +1,15 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import {
+  assertEightLocaleParity,
+  createObservableSource,
+  createTestContext,
+  loadClientBundle,
+} from '@miorin/dsh-plugin-test-kit'
 
-/** Capture the module registration the browser module loader would receive. */
-let registration
-globalThis.window = {
-  __ModuleLoader__: {
-    load(entry) {
-      registration = entry
-    },
-  },
-}
-await import('../client.js')
-
-assert.equal(registration.id, '@miorin/dsh-plugin-panel-toggle')
-const plugin = registration.factory()
+const { plugin } = loadClientBundle(new URL('../client.js', import.meta.url), {
+  expectedId: '@miorin/dsh-plugin-panel-toggle',
+})
 
 /**
  * Build the smallest faithful Client context around one panel toggle command.
@@ -28,56 +24,35 @@ function harness({ panels = ['plugins', 'schedule'], active = null } = {}) {
   const registered = [...panels]
   const selections = []
   const commands = []
-  const listeners = new Set()
-  const disposers = []
-  let current = active
-
-  const publish = () => { for (const listener of [...listeners]) listener() }
+  const panelInfo = createObservableSource({ activePanelId: active })
 
   const layout = {
-    panelInfo: {
-      getSnapshot: () => ({ activePanelId: current }),
-      subscribe(listener) {
-        listeners.add(listener)
-        return () => listeners.delete(listener)
-      },
-    },
+    panelInfo,
     selectPanel(panel) {
       if (panel !== null && !registered.includes(panel)) throw new Error(`not registered: ${panel}`)
       selections.push(panel)
-      current = panel
-      publish()
+      panelInfo.set({ activePanelId: panel })
     },
   }
 
-  const ctx = {
-    locale: {
-      register() { return () => {} },
-      bind() { return key => key },
-    },
-    layout,
-    shortcuts: {
-      register(command) {
-        commands.push(command)
-        return () => {
-          const index = commands.indexOf(command)
-          if (index >= 0) commands.splice(index, 1)
-        }
-      },
-    },
-    effect(callback) {
-      const dispose = callback()
-      if (typeof dispose === 'function') disposers.push(dispose)
-      return dispose
+  const shortcuts = {
+    register(command) {
+      commands.push(command)
+      return () => {
+        const index = commands.indexOf(command)
+        if (index >= 0) commands.splice(index, 1)
+      }
     },
   }
+
+  const ctx = createTestContext({ services: { layout, shortcuts } })
 
   return {
     ctx,
     commands,
     selections,
     registered,
-    get active() { return current },
+    get active() { return panelInfo.getSnapshot().activePanelId },
     /** Simulate a sidebar or mouse selection the shortcut did not cause. */
     click(panel) { layout.selectPanel(panel) },
     press(context = {}) {
@@ -86,7 +61,8 @@ function harness({ panels = ['plugins', 'schedule'], active = null } = {}) {
       return command.resolve({ modal: null, region: 'page', target: null, ...context })
     },
     finish() {
-      while (disposers.length > 0) disposers.pop()()
+      ctx.disposeSync()
+      ctx.assertClean([panelInfo])
     },
   }
 }
@@ -96,6 +72,7 @@ const BINDING = { code: 'Comma', modifiers: ['primary', 'shift'] }
 test('binds Mod+Shift+, in every supported profile', () => {
   const ui = harness()
   plugin.apply(ui.ctx)
+  assertEightLocaleParity(ui.ctx.locale.getNamespace('dsh-plugin-panel-toggle'))
 
   assert.equal(ui.commands.length, 1)
   const [command] = ui.commands
